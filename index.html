@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paszport Leny i Neli — słuchowisko edukacyjne dla dzieci</title>
+  <meta name="description" content="Lena i Nela podróżują z magicznym paszportem. Wybierzcie kraj, posłuchajcie przygody i zbierzcie pieczątkę. Odkrywajcie świat całą rodziną.">
+  <meta name="theme-color" content="#111739">
+  <link rel="canonical" href="https://paszportlenyineli.pl/">
+  <meta property="og:url" content="https://paszportlenyineli.pl/">
+  <meta property="og:title" content="Paszport Leny i Neli">
+  <meta property="og:description" content="Otwórzcie magiczny paszport i ruszajcie z siostrami w świat!">
+  <meta property="og:image" content="https://paszportlenyineli.pl/assets/glob.webp">
+  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/baloo2.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/tytul.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="podroz.css">
+  <script defer src="app.js"></script>
+  <script defer src="podroz.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="spotify" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12 0a12 12 0 1 1 0 24 12 12 0 0 1 0-24Zm5.5 17.3a.78.78 0 0 0-.25-1.08c-3.1-1.9-6.96-2.34-11.31-1.32a.78.78 0 0 0 .36 1.52c3.99-.92 7.4-.54 10.1 1.13a.79.79 0 0 0 1.1-.25Zm1.54-3.47a.97.97 0 0 0-.3-1.32C15.05 10.25 9.85 9.63 5.48 11a.96.96 0 1 0 .56 1.84c3.84-1.19 8.44-.65 11.68 1.3.47.28 1.04.15 1.32-.31Zm1.72-3.94a1.14 1.14 0 0 0-.4-1.56c-4.46-2.66-11.49-2.87-15.73-1.59a1.14 1.14 0 0 0 .66 2.19c3.68-1.11 10.08-.92 13.91 1.35.53.33 1.24.13 1.56-.39Z"/></symbol>
+  <symbol id="die" viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.8"/><path stroke-width="3.1" d="M8 8h.02M12 12h.02M16 16h.02"/></g></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.6"/><circle cx="12" cy="10" r="4.3"/><ellipse cx="12" cy="10" rx="1.75" ry="4.3" stroke-width="1.2"/><path d="M8 10h8m-6.7 7.5h5.4" stroke-width="1.55"/></symbol>
+  <symbol id="headphones" viewBox="0 0 24 24"><path d="M2.5 16v-4a9.5 9.5 0 0 1 19 0v4"/><rect x="2.5" y="12.2" width="5.6" height="9.3" rx="2.1"/><rect x="16" y="12.2" width="5.5" height="9.3" rx="2.1"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.4 6.4 6.4 6.5" stroke-width="2.4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9Q6 2 8.8 3.5l12 7q2.25 1.5 0 3l-12 7Q6 22 6 19.1Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+  <symbol id="gallery" viewBox="0 0 24 24"><rect x="4" y="3" width="17" height="15" rx="2.7"/><path d="M1 7v11a3 3 0 0 0 3 3h12M5 15l4-4 3 3 4-5 5 5"/><circle cx="9.5" cy="7.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1.7 9 2.4 10.2 12 12-9.6 1.8-10.3 2.8-12 12C10.3 14.8 9.5 13.8 0 12 9.5 10.2 10.3 9 12 0Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<a href="#odcinki" class="skip">Przejdź do odcinków</a>
+<main>
+<section class="hero globe" id="start" aria-label="Początek">
+  <picture class="panorama">
+    <source media="(max-width:730px)" srcset="assets/glob-pion.webp" width="941" height="1672">
+    <img alt="Lena i Nela stoją na globie, uśmiechają się i machają na powitanie." src="assets/glob.webp" width="1672" height="941" fetchpriority="high">
+  </picture>
+  <div class="scene"><img src="assets/podroz.webp" alt="Lena i Nela otwierają paszport, z którego wylatują kolorowe znaczki." fetchpriority="low" decoding="async" width="1881" height="836"></div>
+  <div class="shimmer" aria-hidden="true"></div>
+  <header class="wrap topbar">
+    <a class="brand" href="#start" aria-label="Paszport Leny i Neli — strona główna"><img alt="" src="assets/znak.svg" width="56" height="56"><span>Paszport<br>Leny i Neli</span></a>
+    <nav id="nav" aria-label="Menu główne">
+      <a href="#start" class="active">Start</a>
+      <a href="#odcinki">Odcinki</a>
+      <a href="#o-serii">O serii</a>
+      <a href="#rodzice">Dla rodziców</a>
+    </nav>
+    <button class="pill passportBtn outline" data-passport><svg class="icon"><use href="#book"/></svg>Mój paszport</button>
+    <button class="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Otwórz menu"><svg class="icon"><use href="#menu"/></svg></button>
+  </header>
+  <div class="magic">
+    <div class="spray" aria-hidden="true">
+      <svg class="threads" viewBox="0 0 1000 260" preserveAspectRatio="none" fill="none">
+        <path d="M500 85C385 14 287 3 176 98S78 126 80 114Q86 85 115 108C142 139 75 153 50 245"/>
+        <path d="M500 85C625 -26 739 53 790 106S933 153 924 107C918 75 878 91 898 128Q947 189 950 245"/>
+      </svg>
+      <canvas class="airmail"></canvas>
+      <div class="souvenirs"></div>
+    </div>
+    <button class="magic-book" aria-label="Wyślij w niebo sto znaczków" title="Wyślij w niebo sto znaczków">
+      <img width="560" height="280" src="assets/otwarty.webp" alt="">
+    </button>
+  </div>
+  <div class="wrap intro">
+    <div class="introContent">
+      <div class="overline"><svg class="icon"><use href="#headphones"/></svg>Słuchowisko edukacyjne dla dzieci</div>
+      <h1 aria-label="Paszport Leny i Neli"><img class="wordmark" alt="Paszport Leny i Neli" src="assets/tytul.webp" width="1320" height="587" fetchpriority="high"><span class="classic-heading">Paszport<br><span>Leny i Neli</span></span>
+        <svg class="flares" aria-hidden="true" viewBox="0 0 76 72"><g fill="currentColor"><path d="M23 1c2 18 4 22 19 24-16 2-18 7-20 23C20 32 19 27 3 25 19 22 20 18 23 1Z"/><path d="M52 27c1 10 3 13 12 14-9 2-11 3-13 14-1-11-3-12-12-14 9-2 11-4 13-14Z"/><circle cx="33" cy="60" r="2.5"/></g></svg>
+      </h1>
+      <p>Dwie siostry, magiczny paszport i cały świat do odkrycia. W każdym odcinku ruszamy do innego kraju!</p>
+      <div class="actions">
+        <a class="pill gold" data-spotify href="https://open.spotify.com/show/4pKSZl9uXlTcJMpSOhIE6E" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#spotify"/></svg>Słuchaj na Spotify</a>
+        <button class="pill outline random" data-random><svg class="icon"><use href="#die"/></svg>Losuj odcinek</button>
+      </div>
+    </div>
+  </div>
+  <div class="scene-tools">
+    <button class="switch-art" type="button" title="Zmień ilustrację"><svg class="icon" aria-hidden="true"><use href="#gallery"/></svg>Zmień ilustrację</button>
+    <button class="motion" type="button" title="Wstrzymaj animację" aria-label="Wstrzymaj animację"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+    <span class="sr-only" aria-live="polite"></span>
+  </div>
+</section>
+<section class="episodes wrap" id="odcinki" aria-labelledby="episodes-heading">
+  <div class="sectionBar">
+    <div class="row-title"><h2 id="episodes-heading">Wybierz odcinek</h2>
+      <svg class="flight" viewBox="0 0 156 66" aria-hidden="true"><path d="M4 52C40 52 76 6 52 6 29 6 51 71 112 26" stroke="#525878" stroke-dasharray="4.4 6.2" stroke-width="2" stroke-linecap="round" fill="none"/><g stroke="#242854" stroke-linejoin="round" stroke-width="2.5"><path d="M100 18 151 3 130 45 122 30Z" fill="#ffca4c"/><path d="m115 26 2 14 7-8-3-3 30-26Z" fill="#fff5df"/><path d="m117 40 4-11 4 4Z" fill="#254678"/></g></svg>
+    </div>
+    <div class="controls">
+      <button id="showall" aria-controls="cards" aria-expanded="false"><svg class="icon"><use href="#grid"/></svg><span>Wszystkie odcinki</span></button>
+      <div class="cycle"><button id="previous" class="round" aria-label="Poprzednie odcinki"><svg class="icon"><use href="#prev"/></svg></button><button id="next" class="round" aria-label="Następne odcinki"><svg class="icon flip"><use href="#prev"/></svg></button></div>
+    </div>
+  </div>
+  <div class="track" id="cards" aria-label="Odcinki" role="list"></div>
+  <div class="under-track"><div class="progress" aria-hidden="true"><i></i></div></div>
+</section>
+<section id="o-serii" class="story" aria-labelledby="storytitle">
+  <div class="wrap split">
+    <div class="postcard">
+      <img src="assets/paszport.webp" alt="Lena i Nela otwierają magiczny paszport na okładce serii" loading="lazy" width="800" height="800">
+      <div class="postmark" aria-hidden="true">
+        <svg viewBox="0 0 140 140"><defs><path id="curve1" d="M 16,70 A 54,54 0 1,1 124,70"/><path id="curve2" d="M 9,70 A 61,61 0 0,0 131,70"/></defs><circle r="66" cx="70" cy="70"/><circle r="45" cx="70" cy="70"/><circle r="42" cx="70" cy="70" stroke-dasharray="2 3"/><text><textPath href="#curve1" startOffset="50%">PASZPORT</textPath></text><text><textPath href="#curve2" startOffset="50%">LENY I NELI</textPath></text><path d="M46 69 91 51 72 92l-7-13L56 88l1-13ZM57 75l34-24-26 28m-8 9 5-11" stroke-linejoin="round"/><use href="#star" width="13" height="13" x="9" y="63"/><use href="#star" width="13" height="13" x="118" y="63"/></svg>
+      </div>
+    </div>
+    <div><div class="overline"><svg class="icon"><use href="#star"/></svg>O serii</div>
+      <h2 id="storytitle">Raz, dwa, trzy…<br>paszporcie, otwórz drzwi!</h2>
+      <p>Lena prowadzi dziennik podróży i najchętniej wszystko by policzyła. Jej młodsza siostra Nela zwykle pierwsza dostrzega, że coś jest nie tak. A gdy obie chwycą stary paszport i wypowiedzą zaklęcie, zaczyna się podróż.</p>
+      <p>Dokąd tym razem? Zanim siostry wyruszą, usłyszycie trzy wskazówki. Spróbujcie razem odgadnąć kraj. Po powrocie możecie wbić do swojego paszportu nową pieczątkę.</p>
+      <button class="pill ink" data-passport><svg class="icon"><use href="#book"/></svg>Otwórz mój paszport</button>
+    </div>
+  </div>
+</section>
+<section id="rodzice" class="parents wrap" aria-labelledby="parents-title">
+  <h2 class="overline" id="parents-title"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>Dla rodziców</h2>
+  <section class="app-promo" aria-labelledby="app-name">
+    <div class="app-copy">
+      <div class="app-brand">
+        <img src="assets/aplikacja/ikona.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+        <div>
+          <div class="app-eyebrow">Aplikacja do słuchowiska</div>
+          <h3 id="app-name">Paszport Leny i Neli</h3>
+        </div>
+      </div>
+      <p>Po wysłuchaniu odcinka dziecko może zapisać imię Neli hieroglifami, policzyć zebry w Kenii albo poprowadzić siostry przez kanały Wenecji. Za ukończone gry zdobywa pieczątki do paszportu.</p>
+      <p class="app-note">Gry działają offline, bez reklam i zakupów w aplikacji.</p>
+      <div class="app-stores" role="group" aria-label="Dostępność aplikacji">
+        <button type="button" class="app-store" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.05 12.54c-.03-2.67 2.19-3.97 2.29-4.03-1.26-1.84-3.22-2.09-3.91-2.11-1.65-.18-3.24.99-4.08.99-.85 0-2.16-.97-3.56-.94-1.83.03-3.51 1.07-4.45 2.7-1.91 3.32-.49 8.2 1.37 10.88.91 1.31 1.98 2.78 3.4 2.72 1.36-.05 1.87-.87 3.51-.87 1.61 0 2.1.87 3.53.84 1.47-.03 2.39-1.32 3.27-2.65 1.04-1.52 1.46-3 1.48-3.08-.04-.01-2.82-1.08-2.85-4.45ZM14.39 4.65c.75-.91 1.28-2.14 1.14-3.4-1.09.05-2.44.75-3.21 1.64-.69.81-1.34 2.11-1.17 3.32 1.21.09 2.46-.61 3.24-1.56Z"/>
+          </svg>
+          <span>App Store <small>Dostępne wkrótce</small></span>
+        </button>
+        <button type="button" class="app-store" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#51adff" d="M3.3 1.7Q2.6 2 2.6 3.2v17.6q0 1.1.7 1.5l10.26-10.34Z"/>
+            <path fill="#57d492" d="M3.3 1.7Q4 .99 5.3 1.69L17 8.38 13.45 12.07Z"/>
+            <path fill="#ff6071" d="M3.3 22.3Q4 23 5.3 22.31L17 15.62 13.45 11.93Z"/>
+            <path fill="#ffd45c" d="M13.45 12 17 8.38l4.28 2.44q1.64 1.18 0 2.36L17 15.62Z"/>
+          </svg>
+          <span>Google Play <small>Dostępne wkrótce</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="app-games">
+      <svg class="app-orbit" aria-hidden="true" viewBox="0 0 500 430" fill="none">
+        <ellipse cx="243" cy="215" rx="283" ry="111" transform="rotate(-28 243 215)" stroke="#ffdc8c" stroke-opacity=".62" stroke-width="1.7" stroke-dasharray="4 8" stroke-linecap="round"/>
+        <g color="#ffdb7c">
+          <use href="#star" x="35" y="94" width="21" height="21"/><use href="#star" x="15" y="120" width="10" height="10"/>
+          <use href="#star" x="455" y="305" width="26" height="26"/><use href="#star" x="446" y="336" width="12" height="12"/>
+        </g>
+      </svg>
+      <img class="game-screen hieroglyphs" loading="lazy" decoding="async" width="620" height="1102" src="assets/aplikacja/06-hieroglify.webp" alt="Gra z Egiptu. Dziecko układa imię Nela z czterech hieroglifów.">
+      <img class="game-screen venice" loading="lazy" decoding="async" width="620" height="1102" src="assets/aplikacja/08-kanaly-wenecji.webp" alt="Gra z Wenecji. Dziecko wskazuje siostrom drogę przez pierwszy mostek.">
+    </div>
+  </section>
+  <section class="families coloring" id="kolorowanki" aria-labelledby="familytitle">
+    <div class="familyText">
+      <h3 id="familytitle">Kolorowanki z&nbsp;podróży</h3>
+      <p>Jakiego koloru będzie karp z Japonii? A zorza nad Islandią? Sięgnijcie po kredki i pokolorujcie okładki wszystkich dziewięciu odcinków.</p>
+      <a class="pill gold" href="assets/kolorowanki/Kolorowanki-z-podrozy-Paszport-Leny-i-Neli.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Pobierz kolorowanki <small>PDF</small></a>
+      <span class="print-note">9 stron A4 <span aria-hidden="true">·</span> 1 MB</span>
+    </div>
+    <a class="paper-preview" href="assets/kolorowanki/Kolorowanki-z-podrozy-Paszport-Leny-i-Neli.pdf" target="_blank" rel="noopener" aria-label="Zobacz kolorowanki z podróży w nowej karcie (PDF)">
+      <span class="sheets" aria-hidden="true">
+        <img src="assets/kolorowanki/mini-4.jpg" width="460" height="650" alt="" loading="lazy" decoding="async">
+        <img src="assets/kolorowanki/mini-7.jpg" width="460" height="650" alt="" loading="lazy" decoding="async">
+        <img src="assets/kolorowanki/mini-1.jpg" width="460" height="650" alt="" loading="lazy" decoding="async">
+      </span>
+      <span class="preview-label">Zajrzyj do środka <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+  <div class="families faq">
+    <h3>Pytania rodziców</h3>
+    <div class="questions">
+      <details open><summary>Skąd pomysł na słuchowisko?</summary><p>Serię wymyślił tata dwóch dziewczynek. To jego córki, Lena i Nela, zainspirowały opowieść o siostrach, które poznają świat dzięki magicznemu paszportowi.</p></details>
+      <details><summary>Czego dziecko dowie się z odcinków?</summary><p>W jednym kraju pozna zwyczaje szkolne, w innym spróbuje powiedzieć „dziękuję” w nowym języku. Razem z bohaterkami sprawdzi, jak ryby pomagają sadzić las i dlaczego na Islandii można upiec chleb w ziemi.</p></details>
+      <details><summary>Czy trzeba słuchać po kolei?</summary><p>Można zacząć od dowolnego kraju. Jeśli lubicie rozwiązywać zagadki, zacznijcie od Japonii. Na końcu każdego odcinka siostry znajdują wskazówkę do następnej podróży.</p></details>
+      <details><summary>Jak powstają odcinki?</summary><p>Głos w słuchowisku powstał z pomocą sztucznej inteligencji. AI wspiera też przygotowanie scenariuszy, a fakty sprawdza człowiek.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#start"><img alt="" src="assets/znak.svg" width="56" height="56"><span>Paszport<br>Leny i Neli</span></a>
+  <a href="#odcinki">Odcinki</a><a href="#o-serii">O serii</a><a href="#rodzice">Dla rodziców</a><a href="#kolorowanki">Kolorowanki</a>
+  <a class="listen" data-spotify href="https://open.spotify.com/show/4pKSZl9uXlTcJMpSOhIE6E" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#spotify"/></svg>Spotify</a>
+</div></footer>
+<dialog id="dialog" aria-labelledby="modalHeading"><button class="round close" aria-label="Zamknij"><svg class="icon"><use href="#close"/></svg></button><div id="modalBody"></div></dialog>
+</body></html>
