@@ -48,6 +48,7 @@ const episodes = [
     question:'Co wisi na niebie nad Różowym Miastem w święto Makar Sankranti?', answer:'Kolorowe latawce. Na tym, który puszcza Kabir, widać pysk tygrysa.'
   },
   {
+    spotify:'0FIfcgmdeCpSb3HkcquV6k',
     place:'Islandia', title:'Chleb z gorącej ziemi',
     story:'Śnieżyca odcina drogę, a w szkole pełnej gości brakuje chleba. Nad brzegiem jeziora czeka zakopany garnek. Żeby do niego dotrzeć, Lena musi odważyć się wyjść w ciemność.',
     question:'Co zastępuje piekarnik nad islandzkim jeziorem?', answer:'Gorący piasek! Zakopany w nim garnek z ciastem ogrzewa się przez całą dobę.'
