@@ -52,15 +52,35 @@ const episodes = [
     place:'Islandia', title:'Chleb z gorącej ziemi',
     story:'Śnieżyca odcina drogę, a w szkole pełnej gości brakuje chleba. Nad brzegiem jeziora czeka zakopany garnek. Żeby do niego dotrzeć, Lena musi odważyć się wyjść w ciemność.',
     question:'Co zastępuje piekarnik nad islandzkim jeziorem?', answer:'Gorący piasek! Zakopany w nim garnek z ciastem ogrzewa się przez całą dobę.'
+  },
+  {
+    spotify:'', out:true,
+    place:'Kanada', title:'Czterdzieści wiader',
+    story:'Z klonów kapie słodki sok, a wiadra zaraz się przeleją. Trzeba zebrać sto dwadzieścia, zanim zapadnie noc. Lena liczy, kto przyniósł najwięcej, i nagle nic nie idzie tak, jak powinno.',
+    question:'Ile wiader soku potrzeba na jedno wiadro syropu klonowego?', answer:'Około czterdziestu! Prawie cała reszta to woda, która ucieka z garnka jako para.'
+  },
+  {
+    spotify:'', out:true,
+    place:'Czechy', title:'Smok ze sklepu',
+    story:'Za godzinę zaczyna się przedstawienie, a w praskim teatrze lalek brakuje smoka. Siostry biegną po niego do sklepu. Tylko że po czesku sklep to wcale nie sklep.',
+    question:'Co po czesku znaczy słowo „sklep”?', answer:'Piwnica! A na sklep mówi się po czesku obchod.'
+  },
+  {
+    spotify:'', out:true,
+    place:'Słowacja', title:'Tort idzie w góry',
+    story:'Do schroniska w Tatrach nie dojedzie żadna ciężarówka. Weselny tort musi więc wejść na górę na plecach tragarki Janki. Nela dostaje najmniejszy ładunek: słoik jagód.',
+    question:'Jak trafia jedzenie do wysokich schronisk w słowackich Tatrach?', answer:'Na plecach! Wnoszą je tragarze na drewnianych ramach, czyli kroszniach.'
   }
 ].map((e,i)=>({...e,id:i+1,image:'assets/odcinki/'+String(i+1).padStart(2,'0')+'.webp'}));
+const coloringPages=9; // odcinki od 1 do tego numeru mają gotową kolorowankę
 
 const one=(selector,root=document)=>root.querySelector(selector);
 const all=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const ico=(name)=>'<svg aria-hidden="true" class="icon"><use href="#'+name+'"/></svg>';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const spotifyShow = one('[data-spotify]').getAttribute('href');
-const playable = episodes.filter(ep=>ep.spotify);
+const isOut = ep=>Boolean(ep.spotify||ep.out); // out:true = odcinek już jest w Spotify, brakuje tylko linku do niego
+const playable = episodes.filter(isOut);
 const stampsKey = 'plin:pieczatki:1';
 let storageOK = true;
 let stamps = new Set();
@@ -103,7 +123,7 @@ function makeCards(){
   cards.innerHTML=episodes.map(e=>`<div role="listitem"><button class="card" data-id="${e.id}" aria-haspopup="dialog">
     <span class="frame"><img src="${e.image}" width="820" height="550" alt="" loading="${e.id<=4?'eager':'lazy'}">
     <span class="number" aria-hidden="true">${e.id}</span>
-    ${e.spotify?'<span class="card-play">'+ico('play')+'</span>':'<span class="teaser">Zapowiedź</span>'}</span>
+    ${isOut(e)?'<span class="card-play">'+ico('play')+'</span>':'<span class="teaser">Zapowiedź</span>'}</span>
     <span class="card-body"><span class="country">${e.place}</span><span class="subtitle">${e.title}</span></span></button></div>`).join('');
   updateCards();
   cards.addEventListener('click',e=>{const el=e.target.closest('button[data-id]');if(el)detail(+el.dataset.id)});
@@ -112,7 +132,7 @@ function updateCards(){
   all('.card',cards).forEach((el,i)=>{
     const ep=episodes[i], done=stamps.has(ep.id);
     el.classList.toggle('opened',done);
-    el.setAttribute('aria-label','Odcinek '+ep.id+'. '+ep.place+'. '+ep.title+(!ep.spotify?'. Zapowiedź':'')+(done?'. Pieczątka zebrana':''));
+    el.setAttribute('aria-label','Odcinek '+ep.id+'. '+ep.place+'. '+ep.title+(!isOut(ep)?'. Zapowiedź':'')+(done?'. Pieczątka zebrana':''));
     one('.number',el).innerHTML=done?ico('check'):String(ep.id);
   });
 }
@@ -172,20 +192,20 @@ function detail(id,fromPassport=false){
   lastId=id;
   const url=ep.spotify?'https://open.spotify.com/episode/'+ep.spotify:spotifyShow;
   const player=ep.spotify?`<iframe class="player" src="https://open.spotify.com/embed/episode/${ep.spotify}" title="Spotify – ${ep.place}, ${ep.title}" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:'';
-  const stampButton=ep.spotify?'<button class="pill stamp-action"></button>':'';
+  const stampButton=isOut(ep)?'<button class="pill stamp-action"></button>':'';
   show(`<div class="modal-hero"><img alt="" src="${ep.image}"></div>
-  <div class="modal-info"><div class="dialog-label">${ep.spotify?'':'Zapowiedź · '}Odcinek ${ep.id} &nbsp;·&nbsp; ${ep.place}</div>
+  <div class="modal-info"><div class="dialog-label">${isOut(ep)?'':'Zapowiedź · '}Odcinek ${ep.id} &nbsp;·&nbsp; ${ep.place}</div>
     <h2 id="modalHeading">${ep.title}</h2><p class="modal-desc">${ep.story}</p>
     ${player}
     <details class="question"><summary>${ep.question}</summary><p>${ep.answer}</p></details>
-    <div class="dialog-buttons"><a class="pill gold" href="${url}" target="_blank" rel="noopener noreferrer">${ico('spotify')}${ep.spotify?'Otwórz w Spotify':'Seria na Spotify'}</a>
+    <div class="dialog-buttons"><a class="pill gold" href="${url}" target="_blank" rel="noopener noreferrer">${ico('spotify')}${ep.spotify?'Otwórz w Spotify':isOut(ep)?'Posłuchaj w Spotify':'Seria na Spotify'}</a>
     ${stampButton}</div>
     <div class="episode-extras">
-      <a class="text-action" href="assets/kolorowanki/${String(ep.id).padStart(2,'0')}.pdf" download="Kolorowanka-${ep.id}-${ep.place}.pdf">${ico('download')} Kolorowanka (PDF)</a>
+      ${ep.id<=coloringPages?`<a class="text-action" href="assets/kolorowanki/${String(ep.id).padStart(2,'0')}.pdf" download="Kolorowanka-${ep.id}-${ep.place}.pdf">${ico('download')} Kolorowanka (PDF)</a>`:''}
       <button class="text-action" data-passport>${fromPassport?'Wróć do paszportu':'Zobacz mój paszport'}</button>
     </div>
   </div>`);
-  if(!ep.spotify)return;
+  if(!isOut(ep))return;
   const stamp=one('.stamp-action');
   function label(){
     const done=stamps.has(id);
@@ -205,7 +225,7 @@ function passport(){
   show(`<div class="passport-info"><h2 id="modalHeading">Mój paszport</h2>
   <div class="overline">${ico('star')} Zebrane pieczątki &nbsp; ${amount} z ${playable.length} ${ico('star')}</div>
   <p>${amount===playable.length?'Wszystkie kraje odwiedzone! Wybierz ulubioną podróż, żeby przeżyć ją jeszcze raz.':'Po wysłuchaniu odcinka wybierz kraj i wbij pieczątkę do paszportu.'}</p>
-  <div class="stampgrid">${episodes.map(e=>`<button data-visit="${e.id}" class="${stamps.has(e.id)?'stamped':''}" aria-label="${e.place}, ${!e.spotify?'zapowiedź':stamps.has(e.id)?'pieczątka wbita':'brak pieczątki'}"><span class="stamp-art"><img alt="" width="120" height="100" src="assets/znaczki/${e.id}.svg"><i>${stamps.has(e.id)?ico('check'):e.id}</i></span>${e.place}${e.spotify?'':'<small>Zapowiedź</small>'}</button>`).join('')}</div>
+  <div class="stampgrid">${episodes.map(e=>`<button data-visit="${e.id}" class="${stamps.has(e.id)?'stamped':''}" aria-label="${e.place}, ${!isOut(e)?'zapowiedź':stamps.has(e.id)?'pieczątka wbita':'brak pieczątki'}"><span class="stamp-art"><img alt="" width="120" height="100" src="assets/znaczki/${e.id}.svg"><i>${stamps.has(e.id)?ico('check'):e.id}</i></span>${e.place}${isOut(e)?'':'<small>Zapowiedź</small>'}</button>`).join('')}</div>
   <p class="saved">${storageOK?'Pieczątki są zapisywane tylko w tej przeglądarce.':'Pieczątki znikną po odświeżeniu strony. Przeglądarka zablokowała zapis.'}</p>
   <button class="pill gold" data-random>${ico('die')}${amount===playable.length?'Losuj odcinek':'Losuj nową podróż'}</button></div>`);
 }
